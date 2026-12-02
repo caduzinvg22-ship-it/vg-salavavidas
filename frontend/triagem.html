@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triagem Hospitalar | Sistema Hospitalar</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #1769aa;
+  --primary-dark: #104d80;
+  --cyan: #12a9c7;
+  --bg: #f3f6fb;
+  --white: #ffffff;
+  --text: #172b4d;
+  --muted: #8290a5;
+  --border: #e7edf5;
+  --green: #16a36a;
+  --yellow: #e5a000;
+  --red: #df4148;
+  --shadow: 0 8px 30px rgba(31, 55, 90, .06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 255px;
+  background: #102b49;
+  color: white;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 35px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  background: #168ac1;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.brand h2 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.brand small {
+  color: #9db4cc;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.nav-label {
+  color: #7791ac;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 10px 12px;
+}
+
+.nav-item {
+  padding: 13px 14px;
+  margin: 4px 0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #b5c8dc;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-item.active {
+  background: linear-gradient(100deg, #147bb4, #1762a1);
+  color: white;
+  box-shadow: 0 5px 15px #071d3470;
+}
+
+.nav-item:hover {
+  background: #ffffff15;
+  color: white;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  background: #ffffff0c;
+  border: 1px solid #ffffff16;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.sidebar-bottom strong {
+  font-size: 12px;
+}
+
+.sidebar-bottom p {
+  font-size: 11px;
+  color: #a6bbd1;
+  margin-top: 7px;
+}
+
+/* MAIN */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.page-title h1 {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.page-title p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clock {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 15px;
+  color: #52647b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tv-button {
+  background: #117eaa;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 17px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 5px 15px #117eaa25;
+}
+
+.tv-button:hover {
+  background: #086488;
+  transform: translateY(-2px);
+}
+
+/* STATUS CARDS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 19px;
+}
+
+.blue { background: #e5f2ff; color: #247bc0; }
+.green { background: #e4f8ed; color: #159b61; }
+.yellow { background: #fff5dc; color: #d29400; }
+.red { background: #ffebeb; color: #df4148; }
+
+.stat-card small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.stat-card h2 {
+  font-size: 28px;
+  margin-top: 12px;
+  font-weight: 800;
+}
+
+.stat-card p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* CONTENT GRID */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 23px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 21px;
+}
+
+.panel-header h3 {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.panel-header p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.live {
+  color: #169c63;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #18b875;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #18b87520;
+}
+
+/* QUEUE */
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 490px;
+  overflow-y: auto;
+}
+
+.queue-item {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transition: .2s;
+}
+
+.queue-item:hover {
+  border-color: #9dc9e9;
+  background: #f9fcff;
+}
+
+.patient-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #eaf3ff;
+  color: #2879b5;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.patient-info strong {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.patient-info small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.call-button {
+  background: #e7f6ff;
+  color: #117eaa;
+  border: 1px solid #cceafa;
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.call-button:hover {
+  background: #117eaa;
+  color: white;
+}
+
+.refresh-button {
+  width: 100%;
+  padding: 11px;
+  margin-top: 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #f7f9fc;
+  color: #586a82;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.refresh-button:hover {
+  background: #eaf3ff;
+}
+
+.empty {
+  padding: 45px 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.empty span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+/* FORM */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #40546e;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 13px;
+  background: #f8fafd;
+  border: 1px solid #e1e8f0;
+  border-radius: 9px;
+  outline: none;
+  color: var(--text);
+  font-size: 12px;
+  transition: .2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #248dc5;
+  background: white;
+  box-shadow: 0 0 0 3px #248dc515;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 95px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #a6b2c1;
+}
+
+.required {
+  color: var(--red);
+}
+
+.save-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #1479b8, #145e9d);
+  color: white;
+  font-weight: 800;
+  font-size: 12px;
+  box-shadow: 0 5px 15px #1769aa30;
+}
+
+.save-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #1769aa40;
+}
+
+.save-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+/* RISK */
+
+.risk-guide {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8fafd;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.risk-guide h4 {
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.risk-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.risk-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #65758a;
+  background: white;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.risk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.result {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.result.verde {
+  display: block;
+  background: #e4f8ed;
+  color: #137c4e;
+  border: 1px solid #b9e8ce;
+}
+
+.result.amarelo {
+  display: block;
+  background: #fff5dc;
+  color: #996700;
+  border: 1px solid #f4dfa6;
+}
+
+.result.vermelho {
+  display: block;
+  background: #ffebeb;
+  color: #c12c35;
+  border: 1px solid #f4babb;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 25px;
+  padding: 17px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #98a4b5;
+  font-size: 10px;
+}
+
+@media(max-width:1100px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    padding: 18px 13px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .top-actions {
+    width: 100%;
+  }
+
+  .tv-button {
+    flex: 1;
+  }
+
+  .page-title h1 {
+    font-size: 21px;
+  }
+
+  .stats {
+    gap: 9px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card h2 {
+    font-size: 23px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .queue-item {
+    align-items: flex-start;
+  }
+
+  .call-button {
+    padding: 9px 8px;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+  <div class="brand">
+    <div class="brand-icon">✚</div>
+    <div>
+      <h2>HOSPITAL</h2>
+      <small>SISTEMA DE GESTÃO</small>
+    </div>
+  </div>
+
+  <div class="nav-label">ATENDIMENTO</div>
+
+  <a class="nav-item" href="index.html">🏠 Dashboard</a>
+  <a class="nav-item" href="atendimento.html">👥 Atendimento</a>
+  <a class="nav-item active" href="triagem.html">🩺 Triagem</a>
+  <a class="nav-item" href="tv.html" target="_blank">📺 Painel de chamadas</a>
+
+  <div class="nav-label" style="margin-top:25px">SISTEMA</div>
+
+  <a class="nav-item" href="pacientes.html">📋 Pacientes</a>
+
+  <div class="sidebar-bottom">
+    <strong>🟢 Sistema operacional</strong>
+    <p>Monitoramento da fila de pacientes e atendimento hospitalar.</p>
+  </div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <header class="topbar">
+
+    <div class="page-title">
+      <h1>🩺 Triagem Hospitalar</h1>
+      <p>Gerenciamento e classificação inicial dos pacientes.</p>
+    </div>
+
+    <div class="top-actions">
+      <div class="clock" id="clock">--/--/---- --:--</div>
+
+      <button class="tv-button" onclick="window.open('tv.html','_blank')">
+        📺 Abrir TV
+      </button>
+    </div>
+
+  </header>
+
+  <!-- INDICADORES -->
+  <section class="stats">
+
+    <div class="stat-card">
+      <div class="stat-top">
+        <small>AGUARDANDO TRIAGEM</small>
+        <div class="stat-icon blue">👥</div>
+      </div>
+      <h2 id="totalFila">0</h2>
+      <p>Pacientes na fila de atendimento</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        <small>RISCO VERDE</small>
+        <div class="stat-icon green">●</div>
+      </div>
+      <h2 id="totalVerde">0</h2>
+      <p>Classificação verde registrada</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        <small>RISCO AMARELO</small>
+        <div class="stat-icon yellow">●</div>
+      </div>
+      <h2 id="totalAmarelo">0</h2>
+      <p>Classificação amarela registrada</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        <small>RISCO VERMELHO</small>
+        <div class="stat-icon red">●</div>
+      </div>
+      <h2 id="totalVermelho">0</h2>
+      <p>Classificação vermelha registrada</p>
+    </div>
+
+  </section>
+
+  <!-- PAINÉIS -->
+  <section class="content-grid">
+
+    <!-- FILA -->
+    <div class="panel">
+
+      <div class="panel-header">
+        <div>
+          <h3>👥 Fila de pacientes</h3>
+          <p>Pacientes aguardando atendimento</p>
+        </div>
+
+        <span class="live">AO VIVO</span>
+      </div>
+
+      <div class="queue-list" id="fila-pacientes">
+        <div class="empty">
+          <span>⏳</span>
+          Carregando pacientes...
+        </div>
+      </div>
+
+      <button class="refresh-button" onclick="carregarPacientes()">
+        ↻ Atualizar lista de pacientes
+      </button>
+
+    </div>
+
+    <!-- FORMULÁRIO -->
+    <div class="panel">
+
+      <div class="panel-header">
+        <div>
+          <h3>📋 Formulário de triagem</h3>
+          <p>Registre as informações do paciente</p>
+        </div>
+
+        <span style="font-size:23px">🩺</span>
+      </div>
+
+      <form id="formTriagem">
+
+        <div class="form-grid">
+
+          <div class="field full">
+            <label>Nome do paciente <span class="required">*</span></label>
+            <input id="nome" type="text"
+              placeholder="Digite o nome completo"
+              required>
+          </div>
+
+          <div class="field full">
+            <label>Sintoma principal <span class="required">*</span></label>
+
+            <select id="sintoma" required>
+              <option value="">Selecione o sintoma</option>
+              <option value="dor_leve">Dor leve</option>
+              <option value="resfriado">Resfriado</option>
+              <option value="coriza">Coriza</option>
+              <option value="tosse">Tosse</option>
+              <option value="febre">Febre</option>
+              <option value="vomito">Vômito</option>
+              <option value="diarreia">Diarreia</option>
+              <option value="falta_ar_moderada">Falta de ar moderada</option>
+              <option value="falta_ar_grave">Falta de ar grave</option>
+              <option value="infarto">Suspeita de infarto</option>
+              <option value="avc">Suspeita de AVC</option>
+              <option value="convulsao">Convulsão</option>
+              <option value="hemorragia">Hemorragia</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>🌡️ Temperatura (°C)</label>
+            <input id="temp" type="number"
+              placeholder="Ex: 36.5"
+              min="30" max="45" step="0.1">
+          </div>
+
+          <div class="field">
+            <label>⚠️ Alergias</label>
+            <input id="alergia" type="text"
+              placeholder="Informe as alergias">
+          </div>
+
+          <div class="field full">
+            <label>📝 Observações clínicas</label>
+            <textarea id="observacao"
+              placeholder="Descreva informações importantes sobre o paciente..."></textarea>
+          </div>
+
+        </div>
+
+        <div id="resultado" class="result"></div>
+
+        <button type="submit" class="save-button" id="btnSalvar">
+          ✓ SALVAR TRIAGEM
+        </button>
+
+      </form>
+
+      <!-- LEGENDA -->
+      <div class="risk-guide">
+
+        <h4>LEGENDA DE CLASSIFICAÇÃO</h4>
+
+        <div class="risk-items">
+
+          <div class="risk-item">
+            <span class="risk-dot" style="background:#16a36a"></span>
+            Verde
+          </div>
+
+          <div class="risk-item">
+            <span class="risk-dot" style="background:#e5a000"></span>
+            Amarelo
+          </div>
+
+          <div class="risk-item">
+            <span class="risk-dot" style="background:#df4148"></span>
+            Vermelho
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 Sistema de Gestão Hospitalar</span>
+    <span>Triagem Hospitalar • Painel de Atendimento</span>
+  </footer>
+
+</main>
+</div>
+
+<script>
+
+/* RELÓGIO */
+
+function atualizarRelogio() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleString("pt-BR");
+}
+
+atualizarRelogio();
+setInterval(atualizarRelogio, 1000);
+
+
+/* FILA DE PACIENTES */
+
+async function carregarPacientes() {
+
+  const div = document.getElementById("fila-pacientes");
+
+  try {
+
+    const resposta = await fetch("/pacientes");
+
+    if (!resposta.ok) throw new Error("Erro na resposta");
+
+    const pacientes = await resposta.json();
+
+    const fila = pacientes.filter(p => p.status === "triagem");
+
+    document.getElementById("totalFila").textContent = fila.length;
+
+    if (fila.length === 0) {
+
+      div.innerHTML = `
+        <div class="empty">
+          <span>📭</span>
+          Nenhum paciente aguardando triagem.
+        </div>
+      `;
+
+      return;
+    }
+
+    div.innerHTML = "";
+
+    fila.forEach(p => {
+
+      const item = document.createElement("div");
+      item.className = "queue-item";
+
+      const info = document.createElement("div");
+      info.className = "patient-info";
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.textContent = (p.nome || "?").charAt(0).toUpperCase();
+
+      const detalhes = document.createElement("div");
+
+      const nome = document.createElement("strong");
+      nome.textContent = p.nome || "Paciente";
+
+      const pequeno = document.createElement("small");
+      pequeno.textContent =
+        "CPF: " + (p.cpf || "—") +
+        " | Tipo: " + (p.tipo || "—");
+
+      detalhes.append(nome, pequeno);
+      info.append(avatar, detalhes);
+
+      const botao = document.createElement("button");
+      botao.className = "call-button";
+      botao.textContent = "📺 Chamar";
+
+      botao.addEventListener("click", () => chamarNaTV(p.nome));
+
+      item.append(info, botao);
+      div.appendChild(item);
+
+    });
+
+  } catch (erro) {
+
+    div.innerHTML = `
+      <div class="empty" style="color:#df4148">
+        <span>⚠️</span>
+        Erro ao carregar pacientes.
+        Verifique a conexão com o servidor.
+      </div>
+    `;
+
+  }
+
+}
+
+
+/* CHAMAR NA TV */
+
+async function chamarNaTV(nome) {
+
+  if (!nome) return;
+
+  try {
+
+    const resposta = await fetch("/tv/chamar", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        localTipo: "GUICHÊ",
+        localNumero: "01",
+        paciente: nome
+      })
+    });
+
+    if (!resposta.ok) throw new Error("Falha ao chamar");
+
+    await resposta.json();
+
+    alert("✅ " + nome + " foi chamado na TV para o Guichê 01!");
+
+  } catch (erro) {
+
+    alert("❌ Não foi possível chamar o paciente. Verifique o servidor.");
+
+  }
+
+}
+
+
+/* CLASSIFICAÇÃO */
+
+function classificarRisco(sintoma, temperatura) {
+
+  const vermelhos = [
+    "infarto",
+    "avc",
+    "convulsao",
+    "hemorragia",
+    "falta_ar_grave"
+  ];
+
+  const amarelos = [
+    "febre",
+    "vomito",
+    "diarreia",
+    "falta_ar_moderada"
+  ];
+
+  if (temperatura >= 39) return "vermelho";
+
+  if (vermelhos.includes(sintoma)) return "vermelho";
+
+  if (amarelos.includes(sintoma)) return "amarelo";
+
+  return "verde";
+
+}
+
+
+/* SALVAR TRIAGEM */
+
+document.getElementById("formTriagem")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const nome = document.getElementById("nome").value.trim();
+  const sintoma = document.getElementById("sintoma").value;
+
+  const tempValor = document.getElementById("temp").value;
+  const temperatura = tempValor === "" ? null : Number(tempValor);
+
+  const alergia = document.getElementById("alergia").value.trim();
+  const observacao = document.getElementById("observacao").value.trim();
+
+  if (!nome || !sintoma) {
+    alert("Preencha o nome e o sintoma do paciente.");
+    return;
+  }
+
+  if (temperatura !== null &&
+      (!Number.isFinite(temperatura) ||
+       temperatura < 30 || temperatura > 45)) {
+
+    alert("Informe uma temperatura válida.");
+    return;
+  }
+
+  const risco = classificarRisco(
+    sintoma,
+    temperatura === null ? 0 : temperatura
+  );
+
+  const botao = document.getElementById("btnSalvar");
+  const resultado = document.getElementById("resultado");
+
+  botao.disabled = true;
+  botao.textContent = "SALVANDO...";
+
+  try {
+
+    const resposta = await fetch("/triagem", {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        nome,
+        sintoma,
+        temperatura,
+        alergia,
+        observacao,
+        risco
+      })
+
+    });
+
+    if (!resposta.ok) throw new Error("Erro ao salvar");
+
+    await resposta.json();
+
+    resultado.className = "result " + risco;
+
+    resultado.textContent =
+      "✓ Triagem registrada. Classificação sugerida: " +
+      risco.toUpperCase();
+
+    alert("✅ Triagem salva com sucesso!");
+
+    this.reset();
+
+    carregarPacientes();
+
+  } catch (erro) {
+
+    resultado.className = "result";
+    resultado.style.display = "block";
+    resultado.style.background = "#ffebeb";
+    resultado.style.color = "#c12c35";
+    resultado.textContent =
+      "❌ Não foi possível salvar a triagem. Verifique o servidor.";
+
+    alert("Erro ao salvar triagem.");
+
+  } finally {
+
+    botao.disabled = false;
+    botao.textContent = "✓ SALVAR TRIAGEM";
+
+  }
+
+});
+
+
+/* INICIALIZAÇÃO */
+
+carregarPacientes();
+
+setInterval(carregarPacientes, 10000);
+
+</script>
+
+</body>
+</html>
